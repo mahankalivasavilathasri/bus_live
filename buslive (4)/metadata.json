@@ -1,0 +1,6 @@
+{
+  "name": "BusLive",
+  "description": "A real-time local city bus tracking system inspired by modern ride-hailing apps. Features live map tracking for passengers and real-time GPS updates for drivers.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

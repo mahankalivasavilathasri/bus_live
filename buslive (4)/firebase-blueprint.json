@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a user of the system (Passenger or Driver).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["passenger", "driver"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Bus": {
+      "title": "Bus",
+      "description": "Represents a live bus currently on a trip.",
+      "type": "object",
+      "properties": {
+        "busId": { "type": "string" },
+        "busNumber": { "type": "string" },
+        "driverId": { "type": "string" },
+        "routeId": { "type": "string" },
+        "currentLocation": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "status": { "type": "string", "enum": ["online", "offline"] },
+        "occupancy": { "type": "string", "enum": ["empty", "moderate", "full"] },
+        "lastUpdated": { "type": "string", "format": "date-time" },
+        "eta": { "type": "string" },
+        "delay": { "type": "number" }
+      },
+      "required": ["busId", "busNumber", "driverId", "routeId", "currentLocation", "status"]
+    },
+    "Route": {
+      "title": "Route",
+      "description": "Defines a bus route with stops and path.",
+      "type": "object",
+      "properties": {
+        "routeId": { "type": "string" },
+        "name": { "type": "string" },
+        "color": { "type": "string" },
+        "stops": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "polyline": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lat": { "type": "number" },
+              "lng": { "type": "number" }
+            }
+          }
+        }
+      },
+      "required": ["routeId", "name", "color"]
+    },
+    "Stop": {
+      "title": "Stop",
+      "description": "A bus stop location.",
+      "type": "object",
+      "properties": {
+        "stopId": { "type": "string" },
+        "name": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        }
+      },
+      "required": ["stopId", "name", "location"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles for passengers and drivers."
+    },
+    "/buses/{busId}": {
+      "schema": "Bus",
+      "description": "Real-time state of active buses."
+    },
+    "/routes/{routeId}": {
+      "schema": "Route",
+      "description": "Static route definitions."
+    },
+    "/stops/{stopId}": {
+      "schema": "Stop",
+      "description": "Static bus stop data."
+    }
+  }
+}

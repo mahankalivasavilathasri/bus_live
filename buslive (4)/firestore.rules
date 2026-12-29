@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Default Deny is removed, using open rules for this specific auth-less context
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
